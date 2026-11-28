@@ -6,7 +6,7 @@ function Hero() {
         <h2>Java Backend Developer building reliable APIs and platform tools.</h2>
         <p>
           I work with Java, Spring Boot, SQL, React and DevOps tooling to build
-          maintainable backend systems and full-stack portfolio projects.
+          maintainable backend systems and full-stack projects.
         </p>
         <br />
         <p>

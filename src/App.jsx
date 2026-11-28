@@ -6,10 +6,12 @@ import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import MatBackground from './components/MatBackground'
 
 function App() {
   return (
     <main>
+      <MatBackground />
       <Navbar />
       <Hero />
       <Skills />
