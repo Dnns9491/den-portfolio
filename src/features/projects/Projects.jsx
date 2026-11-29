@@ -1,9 +1,12 @@
-import projects from '../data/projects'
+import { SECTION } from '../../config/sections'
+import projects from '../../data/projects'
+import './Projects.css'
 
 function Projects() {
   return (
-    <section id="projects" className="section">
+    <section id={SECTION.projects} className="section">
       <h2>Featured Projects</h2>
+      <p className="section-caption">Repositories / selected work</p>
       <p className="section-intro">
         A selection of personal projects demonstrating backend, frontend and integration skills.
       </p>
@@ -19,8 +22,8 @@ function Projects() {
                 {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
               </div>
               <div className="project-links">
-                <button>Code</button>
-                <button>Demo</button>
+                <button type="button">Code</button>
+                <button type="button">Demo</button>
               </div>
             </div>
           </article>

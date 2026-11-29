@@ -1,0 +1,106 @@
+/* ---------- Technical scroll indicator ---------- */
+.scroll-nav {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  z-index: var(--z-hud);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.scroll-nav::before,
+.scroll-nav-fill {
+  content: '';
+  position: absolute;
+  right: 5px;
+  top: 6px;
+  width: 2px;
+}
+
+.scroll-nav::before {
+  bottom: 6px;
+  background: rgb(var(--mint-rgb) / 0.25);
+}
+
+.scroll-nav-fill {
+  max-height: calc(100% - 12px);
+  background: var(--orange);
+  box-shadow: 0 0 8px rgb(var(--orange-rgb) / 0.7);
+  transition: height 0.15s linear;
+}
+
+.scroll-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.scroll-nav-label {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgb(var(--panel-rgb) / 0.85);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.scroll-nav:hover .scroll-nav-label,
+.scroll-nav-item.is-current .scroll-nav-label,
+.scroll-nav-item:focus-visible .scroll-nav-label {
+  opacity: 1;
+  transform: none;
+}
+
+.scroll-nav-item.is-current .scroll-nav-label {
+  color: var(--orange);
+}
+
+.scroll-nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--mint-rgb) / 0.7);
+  background: var(--mat);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.scroll-nav-item.is-passed .scroll-nav-dot {
+  border-color: var(--orange);
+}
+
+.scroll-nav-item.is-current .scroll-nav-dot {
+  border-color: var(--orange);
+  background: var(--orange);
+  box-shadow: 0 0 10px rgb(var(--orange-rgb) / 0.8);
+}
+
+.scroll-nav-item:hover .scroll-nav-dot {
+  border-color: var(--orange-light);
+}
+
+/* Hidden on narrow screens so it never covers content */
+@media (max-width: 1000px) {
+  .scroll-nav {
+    display: none;
+  }
+}

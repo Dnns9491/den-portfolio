@@ -15,8 +15,8 @@ export const blueprintNodes = [
     tech: 'React / TypeScript',
     heading: '01 / FRONTEND DEVELOPMENT',
     description:
-      'Building responsive user interfaces with React, JavaScript and TypeScript, bundled with Vite.',
-    items: ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Vite'],
+      'Building React and TypeScript interfaces with JavaScript, HTML and CSS.',
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML/CSS'],
     asm: { x: 110, y: 10, w: 380, h: 240, r: 0 }, // monitor
     exp: { x: 30, y: -20, w: 380, h: 240, r: -9 },
     fin: { x: 200, y: 20, w: 400, h: 64, r: 0 },
@@ -28,8 +28,8 @@ export const blueprintNodes = [
     tech: 'Java / Spring Boot',
     heading: '02 / BACKEND ENGINEERING',
     description:
-      'Building REST APIs, microservices and backend business logic using Java and Spring Boot.',
-    items: ['Java', 'Spring Boot', 'REST APIs', 'Node.js', 'Express'],
+      'Building Java Spring Boot microservices and REST APIs, focused on data correctness, validation and resilience.',
+    items: ['Java', 'Spring Boot', 'REST APIs', 'Microservices'],
     asm: { x: 130, y: 345, w: 340, h: 56, r: 0 }, // keyboard
     exp: { x: 150, y: 410, w: 340, h: 56, r: 6 },
     fin: { x: 200, y: 120, w: 400, h: 64, r: 0 },
@@ -38,11 +38,11 @@ export const blueprintNodes = [
     id: 'data',
     glyph: '▤',
     label: 'DATA',
-    tech: 'SQL / PostgreSQL',
-    heading: '03 / DATA & PERSISTENCE',
+    tech: 'PostgreSQL / Kafka',
+    heading: '03 / DATA & MESSAGING',
     description:
-      'Designing schemas and querying relational data with SQL, PostgreSQL and JPA/Hibernate.',
-    items: ['SQL', 'PostgreSQL', 'JPA/Hibernate'],
+      'Querying relational data with SQL and PostgreSQL, plus Kafka messaging and Solr search across streaming services.',
+    items: ['SQL', 'PostgreSQL', 'Kafka', 'Solr'],
     asm: { x: 560, y: 60, w: 130, h: 270, r: 0 }, // tower
     exp: { x: 640, y: 0, w: 130, h: 270, r: 12 },
     fin: { x: 20, y: 230, w: 240, h: 64, r: 0 },
@@ -51,11 +51,11 @@ export const blueprintNodes = [
     id: 'devops',
     glyph: '◇',
     label: 'DEVOPS',
-    tech: 'Docker / Kubernetes',
-    heading: '04 / DEVOPS & TOOLING',
+    tech: 'Kubernetes / AWS',
+    heading: '04 / CLOUD & DEVOPS',
     description:
-      'Packaging services with Docker, orchestrating them with Kubernetes, and automating builds with Jenkins and Git.',
-    items: ['Git', 'Docker', 'Jenkins', 'Kubernetes'],
+      'Running Kubernetes workloads on AWS with Docker and Terraform, shipped through Jenkins and GitHub Actions CI/CD and monitored with Grafana and Prometheus.',
+    items: ['Kubernetes', 'AWS', 'Terraform', 'Docker', 'Jenkins', 'GitHub Actions', 'Grafana', 'Prometheus'],
     asm: { x: 220, y: 300, w: 160, h: 16, r: 0 }, // stand base
     exp: { x: 30, y: 300, w: 160, h: 16, r: -18 },
     fin: { x: 280, y: 230, w: 240, h: 64, r: 0 },
@@ -64,11 +64,11 @@ export const blueprintNodes = [
     id: 'testing',
     glyph: '✓',
     label: 'TESTING',
-    tech: 'JUnit / Mockito',
+    tech: 'JUnit / Jest / Cypress',
     heading: '05 / TESTING & QUALITY',
     description:
-      'Verifying behaviour with JUnit and Mockito unit tests, plus integration testing across services.',
-    items: ['JUnit', 'Mockito', 'Integration Testing'],
+      'Writing automated tests across the stack: JUnit, Spock and Groovy on the backend, Jest, React Testing Library and Cypress on the frontend.',
+    items: ['JUnit', 'Spock', 'Groovy', 'Jest', 'React Testing Library', 'Cypress'],
     asm: { x: 280, y: 250, w: 40, h: 50, r: 0 }, // stand neck
     exp: { x: 470, y: 270, w: 40, h: 50, r: 40 },
     fin: { x: 540, y: 230, w: 240, h: 64, r: 0 },

@@ -1,0 +1,303 @@
+/* ---------- Git career timeline (Experience) ---------- */
+.git-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 32px;
+  align-items: start;
+  text-align: left;
+}
+
+.git-timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.git-rail {
+  position: absolute;
+  left: 16px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: rgb(var(--mint-rgb) / 0.22);
+}
+
+.git-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--orange);
+  box-shadow: 0 0 10px rgb(var(--orange-rgb) / 0.7);
+  transition: height 0.15s linear;
+}
+
+.git-pulse,
+.git-commit.is-branch::after {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange-deep);
+  box-shadow: 0 0 8px var(--orange-deep);
+  animation: git-pulse 3.4s linear infinite;
+}
+
+.git-pulse {
+  left: -2px;
+}
+
+.git-commit.is-branch::after {
+  content: '';
+  left: 41px;
+  top: 0;
+  animation-duration: 2.6s;
+}
+
+@keyframes git-pulse {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.git-commit {
+  position: relative;
+  padding-left: 56px;
+}
+
+.git-commit.is-branch {
+  padding-left: 84px;
+}
+
+.git-commit.is-branch::before {
+  content: '';
+  position: absolute;
+  left: 44px;
+  top: -8px;
+  bottom: -8px;
+  border-left: 1px dashed rgb(var(--mint-rgb) / 0.4);
+}
+
+.git-commit.is-branch.is-reached::before {
+  border-left-color: rgba(255, 154, 77, 0.8);
+}
+
+.git-dot {
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--mint-rgb) / 0.7);
+  background: var(--mat);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.git-commit.is-branch .git-dot {
+  left: 36px;
+}
+
+.git-commit.is-reached .git-dot {
+  border-color: var(--orange);
+}
+
+.git-commit.is-active .git-dot {
+  background: var(--orange);
+  box-shadow: 0 0 12px rgb(var(--orange-rgb) / 0.8);
+}
+
+.git-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 16px 20px;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--mint-rgb) / 0.35);
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 8px 20px rgb(0 0 0 / 0.3);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.git-card:hover {
+  border-color: var(--orange);
+  transform: translateX(3px);
+}
+
+.git-card.is-active {
+  background: var(--surface-active);
+  border-color: var(--orange-pale);
+  color: var(--orange-pale);
+}
+
+.git-meta {
+  font-size: 11px;
+  color: rgba(207, 227, 216, 0.75);
+}
+
+.git-message {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.git-sub {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.git-card.is-active .git-meta,
+.git-card.is-active .git-sub {
+  color: #f0c9a6;
+}
+
+.git-card-next {
+  border-style: dashed;
+  background: rgb(var(--panel-rgb) / 0.55);
+  box-shadow: none;
+}
+
+.git-next .git-dot {
+  border-style: dashed;
+  animation: git-blink 1.2s steps(2, start) infinite;
+}
+
+.git-cursor {
+  display: inline-block;
+  color: var(--orange);
+  animation: git-blink 1s steps(2, start) infinite;
+}
+
+@keyframes git-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.git-details {
+  position: sticky;
+  top: 96px;
+  padding: 28px;
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  background: rgb(var(--panel-rgb) / 0.9);
+  font-family: var(--font-mono);
+}
+
+.git-details-label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+}
+
+.git-hash {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.git-typed {
+  min-height: 24px;
+  margin: 22px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--orange-light);
+}
+
+.git-details h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.git-period {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.git-achievements {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.git-achievements li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.git-achievements li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+}
+
+.git-details .tags {
+  margin-top: 20px;
+}
+
+.git-status {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgb(var(--mint-rgb) / 0.25);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 900px) {
+  .git-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .git-details {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .git-pulse,
+  .git-commit.is-branch::after,
+  .git-cursor,
+  .git-next .git-dot {
+    animation: none;
+  }
+}
+

@@ -1,16 +1,51 @@
-# React + Vite
+# Dennis Sasi - Engineering Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite portfolio styled as an engineer's cutting mat, with a
+scroll-driven computer-to-blueprint skills scene, a git-log career timeline and
+cursor effects (orange glow, crosshair, live coordinates).
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build into dist/
+npm run preview  # serve the production build
+npm run lint
+```
 
-## React Compiler
+## Where things live
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/
+  main.jsx, App.jsx        entry point and page composition
+  data/                    ALL editable content - start here to change text
+    profile.js             name, hero copy, stats, contact details, CV link
+    experience.js          software career timeline (git commits)
+    earlyCareer.js         roles before software, shown in the hero
+    projects.js            featured projects
+    blueprint.js           skills scene: components, text and geometry
+  features/                one folder per page section (component + its CSS)
+    hero/  skills/  experience/  projects/  contact/
+                           (hero/forms.js maps each career step to a particle shape)
+  components/
+    layout/                Navbar, Footer, BackToTop, ScrollIndicator
+    effects/               CursorEffects (glow + crosshair), CursorCoords
+  hooks/                   useScrollEffect, usePointerMove, usePrefersReducedMotion
+  lib/                     math.js helpers, layout.js constants
+  config/sections.js       section ids and scroll-indicator entries
+  styles/
+    tokens.css             colours, fonts, z-index scale - change the theme here
+    base.css               reset, typography, shared buttons/tags/section headings
+    mat.css                the cutting-mat grid and ruler
+public/                    favicon and the downloadable CV
+```
 
-## Expanding the ESLint configuration
+## Conventions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Content lives in `src/data`, never inside components.
+- Each component imports its own stylesheet, named after it.
+- Colours, fonts and layers come from the tokens in `styles/tokens.css`.
+- Anything that animates respects `prefers-reduced-motion`.
+- The header height is defined twice: `--header-height` in `tokens.css` and
+  `HEADER_HEIGHT` in `lib/layout.js`. Keep them in sync.

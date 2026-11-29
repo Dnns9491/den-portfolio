@@ -1,0 +1,8 @@
+.footer {
+  padding: 48px;
+  text-align: center;
+  background: rgb(var(--panel-rgb) / 0.92);
+  border-top: 1px solid rgb(var(--mint-rgb) / 0.25);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+}

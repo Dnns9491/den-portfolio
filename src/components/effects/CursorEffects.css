@@ -1,0 +1,120 @@
+/* Layer above the page that holds everything following the cursor.
+   It fades in on the first mouse move and out when the cursor leaves. */
+.cursor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cursor-overlay.is-active {
+  opacity: 1;
+}
+
+/* ---------- Orange cloud ---------- */
+/* The element itself is positioned with an inline `transform`. The breathing
+   animation lives on the inner ::before, because CSS `scale` is applied on top
+   of `transform` and would otherwise push the cloud away from the cursor. */
+.cloud-blob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.cloud-blob::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* No blur filter: the gradient is already soft, and a filter makes it
+     repaint slowly when the cursor moves fast. */
+  background: radial-gradient(
+    circle,
+    rgb(var(--orange-rgb) / 0.55) 0%,
+    rgb(var(--orange-rgb) / 0.25) 35%,
+    transparent 68%
+  );
+  animation: cloud-breathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-breathe {
+  from {
+    scale: 0.88;
+  }
+  to {
+    scale: 1.12;
+  }
+}
+
+/* ---------- Engineering crosshair ---------- */
+.crosshair {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+
+/* Scaled on the inner svg (not the positioned element) so it zooms in around
+   its own centre without drifting away from the cursor. */
+.crosshair svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  scale: 1.6;
+  transition: scale 0.2s ease;
+}
+
+.crosshair path,
+.crosshair-ring {
+  fill: none;
+  stroke: var(--orange-light);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 3px rgb(var(--orange-rgb) / 0.8));
+}
+
+.crosshair-ring {
+  stroke-dasharray: 4 5;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: crosshair-spin 8s linear infinite;
+}
+
+.crosshair-dot {
+  fill: var(--orange-deep);
+}
+
+.cursor-overlay.is-targeting .crosshair {
+  opacity: 1;
+}
+
+.cursor-overlay.is-targeting .crosshair svg {
+  scale: 1;
+}
+
+@keyframes crosshair-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-blob::before,
+  .crosshair-ring {
+    animation: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-overlay {
+    display: none;
+  }
+}

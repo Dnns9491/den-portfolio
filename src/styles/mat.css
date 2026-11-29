@@ -1,0 +1,64 @@
+/* The cutting mat: a fixed grid behind the whole page, plus the ruler down
+   the left edge. `.mat-glow` (used by CursorEffects) draws the same grid in
+   orange so it can be revealed around the cursor. */
+
+body,
+.mat-glow {
+  --line-minor: rgb(255 255 255 / 0.09);
+  --line-major: rgb(255 255 255 / 0.22);
+  background-image:
+    linear-gradient(var(--line-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-major) 1px, transparent 1px),
+    linear-gradient(var(--line-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-minor) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: 0 0;
+  background-attachment: fixed;
+}
+
+/* The orange grid, only visible near the cursor */
+.mat-glow {
+  --line-minor: rgb(255 140 40 / 0.55);
+  --line-major: rgb(255 150 50 / 0.95);
+  position: fixed;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(
+    circle 150px at var(--mx, 50%) var(--my, 50%),
+    #000,
+    transparent
+  );
+  mask-image: radial-gradient(
+    circle 150px at var(--mx, 50%) var(--my, 50%),
+    #000,
+    transparent
+  );
+}
+
+/* Ruler ticks down the left edge of the mat */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-ruler);
+  width: 14px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.4) 1px, transparent 1px);
+  background-size:
+    14px 120px,
+    7px 24px;
+  background-repeat: repeat-y;
+}
+
+@media (max-width: 900px) {
+  body::before {
+    display: none;
+  }
+}

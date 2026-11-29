@@ -1,0 +1,45 @@
+/* Design tokens: every colour, font and layer used across the site.
+   Component stylesheets should reference these instead of raw values. */
+
+:root {
+  /* Cutting mat + hardware greens */
+  --mat: #1d4f3b;
+  --surface: linear-gradient(160deg, #234a3c, #12302a);
+  --surface-active: linear-gradient(160deg, #6d3d24, #4f2c19);
+  --surface-border: 1px solid rgb(var(--mint-rgb) / 0.35);
+  --surface-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12), 0 10px 24px rgb(0 0 0 / 0.3);
+
+  /* Raw channels, so alpha can be added: rgb(var(--mint-rgb) / 0.4) */
+  --mint-rgb: 190 230 210;
+  --panel-rgb: 8 28 21;
+  --orange-rgb: 255 122 24;
+
+  /* Accent */
+  --orange: #ff9a4d;
+  --orange-light: #ffc58f;
+  --orange-pale: #ffd2ab;
+  --orange-deep: #ff7a18;
+
+  /* Text */
+  --text-body: #f7f7f7;
+  --text-heading: #f3f4f6;
+  --text: #e8f3ec;
+  --text-muted: #d3e3da;
+  --text-soft: #cfe3d8;
+  --text-dim: #8fb09e;
+
+  /* Fonts */
+  --font-body: Inter, Arial, sans-serif;
+  --font-heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* Layout. Keep --header-height in sync with lib/layout.js */
+  --header-height: 72px;
+
+  /* Stacking order */
+  --z-ruler: 5;
+  --z-header: 10;
+  --z-hud: 40;
+  --z-cursor: 50;
+}

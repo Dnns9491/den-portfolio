@@ -1,0 +1,29 @@
+/* ---------- Live cursor coordinates ---------- */
+.cursor-coords {
+  position: fixed;
+  left: 28px;
+  bottom: 18px;
+  z-index: var(--z-hud);
+  display: flex;
+  gap: 12px;
+  padding: 6px 10px;
+  border: 1px solid rgb(var(--mint-rgb) / 0.25);
+  border-radius: 4px;
+  background: rgb(var(--panel-rgb) / 0.75);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  white-space: pre;
+  color: var(--orange);
+  pointer-events: none;
+}
+
+.cursor-coords-label {
+  color: var(--text-dim);
+}
+
+@media (pointer: coarse) {
+  .cursor-coords {
+    display: none;
+  }
+}
