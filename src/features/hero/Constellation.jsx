@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion'
-import { NODES, createScene, renderConstellation, visibleCount } from './constellationScene'
+import { DETAILS, NODES, createScene, renderConstellation } from './constellationScene'
 import './Constellation.css'
 
 const STEP_MS = 1600 // how long the slider takes to travel from one role to the next
@@ -47,6 +47,15 @@ function Constellation() {
     setStage(0)
     playingRef.current = true
     setPlaying(true)
+    paintSlider()
+  }
+
+  const goTo = (index) => {
+    const next = Math.min(SPAN, Math.max(0, index))
+    stop()
+    progressRef.current = next
+    stageRef.current = next
+    setStage(next)
     paintSlider()
   }
 
@@ -119,11 +128,10 @@ function Constellation() {
       const rect = canvas.getBoundingClientRect()
       const x = event.clientX - rect.left
       const y = event.clientY - rect.top
-      const count = visibleCount(progressRef.current)
       let best = -1
       let bestDistance = HIT_RADIUS
       pointsRef.current.forEach((point, index) => {
-        if (!point || index >= count) return
+        if (!point) return
         const distance = Math.hypot(point.x - x, point.y - y)
         if (distance < bestDistance) {
           best = index
@@ -154,6 +162,7 @@ function Constellation() {
   }, [reduced])
 
   const node = NODES[stage]
+  const detail = DETAILS[node.id]
   const progressLabel = `${String(stage + 1).padStart(2, '0')} / ${String(NODES.length).padStart(2, '0')}`
 
   const onScrub = (event) => {
@@ -197,15 +206,29 @@ function Constellation() {
         step="any"
         defaultValue={reduced ? SPAN : 0}
         aria-label="Career progression"
-        aria-valuetext={`${node.name}, ${node.period}. ${progressLabel}`}
+        aria-valuetext={`${detail.role}, ${detail.period}. ${progressLabel}`}
         onPointerDown={stop}
         onInput={onScrub}
       />
 
       <div className="constellation-detail">
-        <p className="constellation-period">{node.period}</p>
-        <p className="constellation-name">{node.name}</p>
-        <p className="constellation-skill">Transferable skill: {node.skill}</p>
+        <p className="constellation-period">{detail.period}</p>
+        <p className="constellation-name">{detail.role}</p>
+        <p className="constellation-place">{detail.place}</p>
+        <p className="constellation-description">{detail.description}</p>
+        <ul className={detail.technical ? 'constellation-tags is-technical' : 'constellation-tags'}>
+          {detail.skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
+        <div className="constellation-nav">
+          <button type="button" onClick={() => goTo(stageRef.current - 1)} disabled={stage === 0}>
+            Previous
+          </button>
+          <button type="button" onClick={() => goTo(stageRef.current + 1)} disabled={stage === SPAN}>
+            Next
+          </button>
+        </div>
       </div>
     </figure>
   )

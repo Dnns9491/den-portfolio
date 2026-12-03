@@ -1,14 +1,12 @@
 // The hero constellation. Every career stage is a fixed point; later stages
 // reveal more of the network. Positions are in a roughly -1.2..1.2 box, y up.
-// `skill` is the one-line caption under the slider.
+// Copy for the panel under the slider lives in DETAILS, matched by id.
 
 export const NODES = [
   {
     id: 'teaching',
     name: 'Teaching',
     year: '2018',
-    period: '2018',
-    skill: 'Explaining ideas to different groups',
     nameSide: 'left',
     x: -1.2,
     y: 0.05,
@@ -18,8 +16,6 @@ export const NODES = [
     id: 'physio',
     name: 'Physiotherapy',
     year: '2019',
-    period: '2019',
-    skill: 'Listening and supporting recovery',
     x: -0.72,
     y: 0.62,
     z: -0.22,
@@ -28,8 +24,6 @@ export const NODES = [
     id: 'sabbatical',
     name: 'Travel',
     year: '2019',
-    period: '2019',
-    skill: 'Adapting to new places and people',
     x: -0.22,
     y: -0.72,
     z: 0.28,
@@ -38,8 +32,6 @@ export const NODES = [
     id: 'care',
     name: 'Healthcare',
     year: '2020',
-    period: '2020',
-    skill: 'Care for people with complex needs',
     x: 0.02,
     y: 0.88,
     z: 0.02,
@@ -48,8 +40,6 @@ export const NODES = [
     id: 'recruiting',
     name: 'Recruitment',
     year: '2021',
-    period: '2021',
-    skill: 'Connecting engineers with teams',
     x: 0.38,
     y: -0.02,
     z: -0.26,
@@ -58,8 +48,6 @@ export const NODES = [
     id: 'init',
     name: 'FDM',
     year: '2022',
-    period: '2022',
-    skill: 'Java and full-stack foundations',
     x: 0.78,
     y: 0.52,
     z: 0.2,
@@ -68,13 +56,73 @@ export const NODES = [
     id: 'head',
     name: 'Sky',
     year: '2023–Present',
-    period: '2023–Present',
-    skill: 'Backend and platform engineering',
     x: 1.15,
     y: -0.02,
     z: 0,
   },
 ]
+
+// `technical` marks the engineering stages, which use orange tags.
+export const DETAILS = {
+  teaching: {
+    period: 'Aug 2018 – Jun 2019',
+    role: 'English Teacher',
+    place: 'Barcelona, Spain',
+    description:
+      'Planned and delivered English lessons across different age groups, adapting teaching methods to individual learning needs and providing structured feedback.',
+    skills: ['Communication', 'Presentation', 'Adaptability'],
+  },
+  physio: {
+    period: 'Jan 2019 – Jun 2019',
+    role: 'Physiotherapy Assistant',
+    place: 'Barcelona, Spain',
+    description:
+      'Worked alongside chartered physiotherapists, assisting with rehabilitation programmes, understanding patients’ needs and supporting their recovery.',
+    skills: ['Analytical Thinking', 'Active Listening', 'Problem-solving'],
+  },
+  sabbatical: {
+    period: 'Jun 2019 – Aug 2020',
+    role: 'Travel & Volunteering',
+    place: 'Sabbatical · South America & Europe',
+    description:
+      'Volunteered as a translator in the Amazon rainforest, worked at a hostel in Rio de Janeiro and supported agricultural projects in the Galápagos Islands.',
+    skills: ['Independence', 'Cultural Awareness', 'Adaptability'],
+  },
+  care: {
+    period: 'Aug 2020 – Jul 2021',
+    role: 'Healthcare Worker',
+    place: 'United Kingdom',
+    description:
+      'Provided care and support to individuals with complex physical, learning and behavioural needs, adapting to individual circumstances.',
+    skills: ['Empathy', 'Accountability', 'Attention to Detail'],
+  },
+  recruiting: {
+    period: 'Nov 2021 – May 2022',
+    role: 'Recruitment Consultant',
+    place: 'Gravitas Recruitment Group',
+    description:
+      'Connected software engineers with technology teams, managing recruitment processes and working directly with FTSE 250 clients. Billed £37,000 in my first month.',
+    skills: ['Stakeholder Management', 'Negotiation', 'Commercial Awareness'],
+  },
+  init: {
+    period: 'Oct 2022 – Jun 2023',
+    role: 'Software Engineer',
+    place: 'FDM Group',
+    technical: true,
+    description:
+      'Transitioned into software engineering through an intensive Java development programme and hands-on full-stack development.',
+    skills: ['Java', 'Spring Boot', 'React', 'SQL', 'Agile'],
+  },
+  head: {
+    period: 'Jun 2023 – Present',
+    role: 'Software Engineer',
+    place: 'Sky (via FDM)',
+    technical: true,
+    description:
+      'Developing and operating distributed systems across a global streaming platform, spanning backend engineering, cloud infrastructure, automation and production reliability.',
+    skills: ['Backend Engineering', 'Distributed Systems', 'Platform Engineering', 'AWS', 'Kubernetes', 'DevOps'],
+  },
+}
 
 // Resting network. Links into the selected node are drawn in orange on top.
 export const LINKS = [
@@ -127,10 +175,11 @@ function project(x, y, z, rot, tilt, width, height) {
   const ty = y * cosT - rz * sinT
   const tz = y * sinT + rz * cosT
   const depth = FOCAL / (FOCAL - tz)
-  const scale = Math.min(width * 0.26, height * 0.4)
+  // About 55% larger than the previous short plot, with room for the labels.
+  const scale = Math.min((width - 40) / 2.55, (height - 28) / 1.97)
   return {
     x: width / 2 + rx * depth * scale,
-    y: height / 2 - ty * depth * scale,
+    y: height / 2 + 6 - ty * depth * scale,
     depth,
   }
 }
@@ -174,9 +223,11 @@ function drawLink(ctx, from, to, orange, alpha, time) {
 }
 
 function drawNode(ctx, node, point, { active, appear, time, width }) {
-  const radius = (active ? 7 : 4.2) * point.depth * appear
+  // Unreached roles stay faintly present, then brighten as the career reaches them.
+  const presence = 0.32 + 0.68 * appear
+  const radius = (active ? 7 : 4.2) * point.depth * (0.82 + 0.18 * appear)
   ctx.save()
-  ctx.globalAlpha = appear * (active ? 1 : 0.8)
+  ctx.globalAlpha = presence * (active ? 1 : 0.8)
   ctx.fillStyle = active ? ORANGE : MINT
   ctx.beginPath()
   ctx.arc(point.x, point.y, radius, 0, Math.PI * 2)
@@ -198,7 +249,7 @@ function drawNode(ctx, node, point, { active, appear, time, width }) {
   ctx.restore()
 
   ctx.save()
-  ctx.globalAlpha = appear * (active ? 1 : 0.82)
+  ctx.globalAlpha = presence * (active ? 1 : 0.82)
   ctx.fillStyle = active ? '#f7f7f7' : MINT
   ctx.font = `500 ${active ? 15 : 13}px Inter, system-ui, sans-serif`
   if (node.nameSide === 'left') {
@@ -279,7 +330,6 @@ export function renderConstellation(ctx, scene, view) {
   })
 
   NODES.forEach((node, i) => {
-    if (scene.appear[i] < 0.02) return
     drawNode(ctx, node, points[i], { active: i === active, appear: scene.appear[i], time, width })
   })
 

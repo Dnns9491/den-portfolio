@@ -5,16 +5,10 @@ const profile = {
   name: 'Dennis Sasi',
   initials: 'DS',
   portfolioLabel: 'Engineering portfolio',
-  headline:
-    'Software Engineer building and operating large-scale streaming platform services.',
+  headline: 'Software Engineer based in the UK.',
   intro: [
-    'Software Engineer with 3+ years building and operating OTT streaming platform services at Sky, supporting content delivery across 70+ territories to over 100M customers.',
-    'Hands-on with Java and Spring Boot microservices, APIs and operational tooling, alongside Kubernetes, AWS, CI/CD, monitoring and production incident response.',
-  ],
-  stats: [
-    { value: '100M+', label: 'Customers' },
-    { value: '70+', label: 'Territories' },
-    { value: 'Java', label: 'Main Stack' },
+    'My experience spans backend development, distributed systems, cloud infrastructure and developer tooling.',
+    'Currently working on global streaming platforms at Sky and exploring new technologies through personal projects.',
   ],
   experienceSummary:
     'Software Engineer with 3+ years building and operating large-scale OTT streaming platform services at Sky, supporting content delivery across 70+ territories.',

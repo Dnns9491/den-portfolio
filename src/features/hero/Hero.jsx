@@ -8,7 +8,11 @@ function Hero() {
     <section id={SECTION.home} className="hero">
       <div className="hero-text">
         <p className="hero-kicker">01 / Introduction</p>
-        <h1>Hello, I'm {profile.name}</h1>
+        <h1>
+          Hello, I'm
+          <br />
+          {profile.name}.
+        </h1>
         <h2>{profile.headline}</h2>
         {profile.intro.map((paragraph) => (
           <p key={paragraph} className="hero-paragraph">
@@ -20,18 +24,16 @@ function Hero() {
           <a className="primary" href={`#${SECTION.projects}`}>View My Work</a>
           <a className="secondary" href={`#${SECTION.contact}`}>Contact Me</a>
         </div>
-
-        <div className="stats">
-          {profile.stats.map((stat) => (
-            <div key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
-        </div>
       </div>
 
       <div className="hero-image">
+        <div className="journey">
+          <h2>My journey into software engineering</h2>
+          <p>
+            Before moving into technology, I worked across education, healthcare and technical recruitment, alongside spending time travelling and volunteering abroad.
+          </p>
+          <p>Explore the constellation below to see how my career has evolved over the years.</p>
+        </div>
         <Constellation />
       </div>
     </section>
