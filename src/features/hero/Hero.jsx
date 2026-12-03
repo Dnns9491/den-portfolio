@@ -1,6 +1,6 @@
 import { SECTION } from '../../config/sections'
 import profile from '../../data/profile'
-import ParticleField from './ParticleField'
+import Constellation from './Constellation.jsx'
 import './Hero.css'
 
 function Hero() {
@@ -32,7 +32,7 @@ function Hero() {
       </div>
 
       <div className="hero-image">
-        <ParticleField />
+        <Constellation />
       </div>
     </section>
   )

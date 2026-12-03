@@ -8,7 +8,7 @@ const profile = {
   headline:
     'Software Engineer building and operating large-scale streaming platform services.',
   intro: [
-    'I build and operate OTT streaming platform services at Sky, supporting content delivery across 70+ territories to over 100M customers.',
+    'Software Engineer with 3+ years building and operating OTT streaming platform services at Sky, supporting content delivery across 70+ territories to over 100M customers.',
     'Hands-on with Java and Spring Boot microservices, APIs and operational tooling, alongside Kubernetes, AWS, CI/CD, monitoring and production incident response.',
   ],
   stats: [
@@ -17,7 +17,7 @@ const profile = {
     { value: 'Java', label: 'Main Stack' },
   ],
   experienceSummary:
-    'Software Engineer building and operating large-scale OTT streaming platform services at Sky, supporting content delivery across 70+ territories.',
+    'Software Engineer with 3+ years building and operating large-scale OTT streaming platform services at Sky, supporting content delivery across 70+ territories.',
   footerTagline: 'Software Engineer | Java | Spring Boot | Kubernetes',
   cv: {
     href: '/Dennis-Sasi-CV-2026.docx',

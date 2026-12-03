@@ -1,6 +1,6 @@
 // Roles before software engineering, oldest first.
-// These appear in the hero particle field, not the git log.
-// The visual stage for each one is set in features/hero/forms.js.
+// These appear as nodes in the hero constellation, not the git log.
+// Node labels and layout live in features/hero/constellationScene.js.
 
 const earlyCareer = [
   {

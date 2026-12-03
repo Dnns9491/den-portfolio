@@ -1,8 +1,9 @@
 # Dennis Sasi - Engineering Portfolio
 
 A React + Vite portfolio styled as an engineer's cutting mat, with a
-scroll-driven computer-to-blueprint skills scene, a git-log career timeline and
-cursor effects (orange glow, crosshair, live coordinates).
+scroll-driven computer-to-blueprint skills scene, a career constellation in
+the hero, a git-log career timeline and cursor effects (orange glow,
+crosshair, live coordinates).
 
 ## Run it
 
@@ -27,7 +28,7 @@ src/
     blueprint.js           skills scene: components, text and geometry
   features/                one folder per page section (component + its CSS)
     hero/  skills/  experience/  projects/  contact/
-                           (hero/forms.js maps each career step to a particle shape)
+                           (hero/constellationScene.js lays out each career stage as a node)
   components/
     layout/                Navbar, Footer, BackToTop, ScrollIndicator
     effects/               CursorEffects (glow + crosshair), CursorCoords
