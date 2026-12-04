@@ -69,40 +69,40 @@ export const DETAILS = {
     role: 'English Teacher',
     place: 'Barcelona, Spain',
     description:
-      'Planned and delivered English lessons across different age groups, adapting teaching methods to individual learning needs and providing structured feedback.',
-    skills: ['Communication', 'Presentation', 'Adaptability'],
+      'Planned and delivered English lessons to diverse age groups, adapting communication and teaching methods to different learning needs. Evaluated student progress, provided constructive feedback and organised educational and cultural activities.',
+    skills: ['Communication', 'Presentation', 'Adaptability', 'Planning & Organisation'],
   },
   physio: {
     period: 'Jan 2019 – Jun 2019',
     role: 'Physiotherapy Assistant',
     place: 'Barcelona, Spain',
     description:
-      'Worked alongside chartered physiotherapists, assisting with rehabilitation programmes, understanding patients’ needs and supporting their recovery.',
-    skills: ['Analytical Thinking', 'Active Listening', 'Problem-solving'],
+      'Worked alongside chartered physiotherapists, assisting with rehabilitation programmes and developing an understanding of patients’ individual needs. Built rapport and trust through active listening, supporting a personalised approach to recovery.',
+    skills: ['Analytical Thinking', 'Active Listening', 'Problem-solving', 'Empathy'],
   },
   sabbatical: {
     period: 'Jun 2019 – Aug 2020',
     role: 'Travel & Volunteering',
     place: 'Sabbatical · South America & Europe',
     description:
-      'Volunteered as a translator in the Amazon rainforest, worked at a hostel in Rio de Janeiro and supported agricultural projects in the Galápagos Islands.',
-    skills: ['Independence', 'Cultural Awareness', 'Adaptability'],
+      'Spent over a year travelling and volunteering across South America and Europe, becoming immersed in local cultures and communities. Took on a diverse range of roles, from teaching English and translating in the Amazon rainforest to working in hospitality in Rio de Janeiro, assisting tour guides and contributing to agriculture and permaculture projects in the Galápagos Islands.',
+    skills: ['Independence', 'Adaptability', 'Learning Agility', 'Resourceful'],
   },
   care: {
     period: 'Aug 2020 – Jul 2021',
     role: 'Healthcare Worker',
     place: 'United Kingdom',
     description:
-      'Provided care and support to individuals with complex physical, learning and behavioural needs, adapting to individual circumstances.',
-    skills: ['Empathy', 'Accountability', 'Attention to Detail'],
+      'Provided personalised care and support to individuals with complex physical, learning and behavioural needs. Adapted to individual circumstances, collaborated with healthcare professionals and maintained high standards of care through patience, empathy and effective communication.',
+    skills: ['Empathy', 'Accountability', 'Attention to Detail', 'Collaboration'],
   },
   recruiting: {
     period: 'Nov 2021 – May 2022',
     role: 'Recruitment Consultant',
     place: 'Gravitas Recruitment Group',
     description:
-      'Connected software engineers with technology teams, managing recruitment processes and working directly with FTSE 250 clients. Billed £37,000 in my first month.',
-    skills: ['Stakeholder Management', 'Negotiation', 'Commercial Awareness'],
+      'Specialised in software engineering recruitment, working directly with FTSE 250 clients to understand technical hiring requirements and connect engineering talent with technology teams. Managed recruitment processes, built strong client and candidate relationships, and generated £37,000 in billings within my first month.',
+    skills: ['Stakeholder Management', 'Negotiation', 'Commercial Awareness', 'Requirements Gathering'],
   },
   init: {
     period: 'Oct 2022 – Jun 2023',
@@ -110,8 +110,8 @@ export const DETAILS = {
     place: 'FDM Group',
     technical: true,
     description:
-      'Transitioned into software engineering through an intensive Java development programme and hands-on full-stack development.',
-    skills: ['Java', 'Spring Boot', 'React', 'SQL', 'Agile'],
+      'Transitioned into software engineering through an intensive 14-week Java development programme, developing foundations in backend engineering, object-oriented programming, automated testing and full-stack development. Applied these skills through practical projects, including leading the full-stack development of an internal application within an Agile environment.',
+    skills: ['Java', 'Spring Boot', 'Full Stack Development', 'Leadership', 'Agile'],
   },
   head: {
     period: 'Jun 2023 – Present',
@@ -119,8 +119,8 @@ export const DETAILS = {
     place: 'Sky (via FDM)',
     technical: true,
     description:
-      'Developing and operating distributed systems across a global streaming platform, spanning backend engineering, cloud infrastructure, automation and production reliability.',
-    skills: ['Backend Engineering', 'Distributed Systems', 'Platform Engineering', 'AWS', 'Kubernetes', 'DevOps'],
+      'Designing, developing and operating distributed systems across a global streaming platform, spanning backend engineering, cloud infrastructure, automation and production reliability. Embracing AI-assisted development to enhance technical planning, accelerate software delivery and improve engineering productivity, while maintaining ownership of technical decisions, code quality and security.',
+    skills: ['Backend Engineering', 'SDLC', 'Agentic Workflows', 'AI-assisted Engineering'],
   },
 }
 
