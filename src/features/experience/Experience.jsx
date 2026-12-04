@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ContactButton from '../../components/contact/ContactButton'
 import { SECTION } from '../../config/sections'
 import experience from '../../data/experience'
 import profile from '../../data/profile'
@@ -84,13 +85,13 @@ function Experience() {
             }}
           >
             <span className="git-dot" />
-            <a className="git-card git-card-next" href={`#${SECTION.contact}`}>
+            <ContactButton className="git-card git-card-next">
               <span className="git-meta">working tree · uncommitted changes</span>
               <strong className="git-message">
                 The next chapter<span className="git-cursor">...</span>
               </strong>
               <span className="git-sub">Open to new backend Java roles</span>
-            </a>
+            </ContactButton>
           </li>
 
           {experience.map((item, i) => {

@@ -21,7 +21,9 @@ npm run lint
 src/
   main.jsx, App.jsx        entry point and page composition
   data/                    ALL editable content - start here to change text
-    profile.js             name, hero copy, stats, contact details, CV link
+    profile.js             name, hero copy, footer credit, CV link
+    contact.js             email, LinkedIn, GitHub, location, the closing-section
+                           blurb and the default email subject/text
     experience.js          software career timeline (git commits)
     earlyCareer.js         roles before software, shown in the hero
     projects.js            featured projects
@@ -32,8 +34,11 @@ src/
   components/
     layout/                Navbar, Footer, BackToTop, ScrollIndicator
     effects/               CursorEffects (glow + crosshair), CursorCoords
+    contact/               ContactDialog (email app, Gmail, Outlook, copy, LinkedIn)
+                           and ContactButton, which opens it
   hooks/                   useScrollEffect, usePointerMove, usePrefersReducedMotion
-  lib/                     math.js helpers, layout.js constants
+  lib/                     math.js helpers, layout.js constants, scroll.js,
+                           contactLinks.js (builds the mailto/Gmail/Outlook URLs)
   config/sections.js       section ids and scroll-indicator entries
   styles/
     tokens.css             colours, fonts, z-index scale - change the theme here

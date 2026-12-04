@@ -1,41 +1,55 @@
-import { SECTION } from '../../config/sections'
-import profile from '../../data/profile'
+import ContactButton from '../../components/contact/ContactButton'
+import { SECTION, SECTION_NAV } from '../../config/sections'
+import contact from '../../data/contact'
+import { mailtoUrl } from '../../lib/contactLinks'
 import './Contact.css'
 
+// Same number and name the scroll indicator uses, so the two can't drift apart.
+const nav = SECTION_NAV.find((section) => section.id === SECTION.contact)
+const CORNERS = ['tl', 'tr', 'bl', 'br']
+
+// The closing section: a short invitation that hands off to the contact dialog.
 function Contact() {
+  const emailHref = mailtoUrl({
+    email: contact.email,
+    subject: contact.subject,
+    body: contact.body,
+  })
+
   return (
-    <section id={SECTION.contact} className="section narrow">
-      <h2>Let's Work Together</h2>
-      <p className="section-caption">Contact / open a channel</p>
-      <p className="section-intro">{profile.contact.blurb}</p>
+    <section id={SECTION.contact} className="section closing" aria-labelledby="closing-title">
+      <div className="closing-frame">
+        {CORNERS.map((corner) => (
+          <span key={corner} className={`closing-corner is-${corner}`} aria-hidden="true" />
+        ))}
 
-      <div className="contact-layout">
-        <div className="contact-info">
-          {profile.contact.items.map((item) => (
-            <div className="contact-info-item" key={item.label}>
-              <span className="contact-icon">{item.icon}</span>
-              <div>
-                <strong>{item.label}</strong>
-                <p>{item.value}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="closing-label">
+          {nav.number} / {nav.label}
+        </p>
+        <h2 id="closing-title" className="closing-title">Get in touch</h2>
+        <p className="closing-lead">{contact.blurb}</p>
 
-        <div className="contact-form-card">
-          <p className="contact-form-title">Send a Message</p>
-          <form className="contact-form">
-            <div className="contact-form-row">
-              <input type="text" placeholder="Your Name" />
-              <input type="email" placeholder="Your Email" />
-            </div>
-            <input type="text" placeholder="Subject" />
-            <textarea placeholder="Your Message" rows={5} />
-            <button type="submit" className="primary contact-submit">
-              &#9658; Send Message
-            </button>
-          </form>
-        </div>
+        <ContactButton className="primary closing-cta">Contact Me</ContactButton>
+
+        <nav className="closing-links" aria-label="Contact links">
+          <ul>
+            {contact.links.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={emailHref}>{contact.email}</a>
+            </li>
+          </ul>
+        </nav>
+
+        <p className="closing-location">
+          <span aria-hidden="true">◎</span> {contact.location}
+        </p>
       </div>
     </section>
   )

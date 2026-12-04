@@ -59,6 +59,15 @@
   margin-top: 32px;
 }
 
+/* Buttons don't inherit type like links do; match the "View My Work" link. */
+.actions button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+}
+
 .hero-image {
   position: relative;
   display: flex;

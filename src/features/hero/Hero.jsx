@@ -1,4 +1,5 @@
 import { SECTION } from '../../config/sections'
+import ContactButton from '../../components/contact/ContactButton'
 import profile from '../../data/profile'
 import Constellation from './Constellation.jsx'
 import './Hero.css'
@@ -22,7 +23,7 @@ function Hero() {
 
         <div className="actions">
           <a className="primary" href={`#${SECTION.projects}`}>View My Work</a>
-          <a className="secondary" href={`#${SECTION.contact}`}>Contact Me</a>
+          <ContactButton className="secondary">Contact Me</ContactButton>
         </div>
       </div>
 
@@ -32,7 +33,6 @@ function Hero() {
           <p>
             Before moving into technology, I worked across education, healthcare and technical recruitment, alongside spending time travelling and volunteering abroad.
           </p>
-          <p>Explore the constellation below to see how my career has evolved over the years.</p>
         </div>
         <Constellation />
       </div>

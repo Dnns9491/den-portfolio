@@ -41,5 +41,6 @@
   --z-ruler: 5;
   --z-header: 10;
   --z-hud: 40;
+  --z-modal: 45; /* above the header and HUD, below the cursor effects */
   --z-cursor: 50;
 }
