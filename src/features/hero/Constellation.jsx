@@ -7,7 +7,8 @@ const STEP_MS = 1600 // how long the slider takes to travel from one role to the
 const HIT_RADIUS = 28
 const SPAN = NODES.length - 1
 
-const stageFor = (progress) => Math.min(SPAN, Math.floor(progress + 0.001))
+const clampProgress = (progress) => Math.min(SPAN, Math.max(0, progress))
+const stageFor = (progress) => Math.min(SPAN, Math.max(0, Math.floor(clampProgress(progress) + 0.001)))
 
 function Constellation() {
   const reduced = usePrefersReducedMotion()
@@ -97,12 +98,13 @@ function Constellation() {
 
     const render = (now) => {
       frame = requestAnimationFrame(render)
-      const step = Math.min((now - last) / 16.67, 3)
+      // The first frame can carry a timestamp older than `last`, so never step backwards.
+      const step = Math.max(0, Math.min((now - last) / 16.67, 3))
       last = now
       if (!reduced) time += 0.016 * step
 
       if (playingRef.current && !reduced) {
-        progressRef.current = Math.min(SPAN, progressRef.current + (step * 16.67) / STEP_MS)
+        progressRef.current = clampProgress(progressRef.current + (step * 16.67) / STEP_MS)
         if (progressRef.current >= SPAN) {
           progressRef.current = SPAN
           playingRef.current = false
@@ -161,13 +163,13 @@ function Constellation() {
     }
   }, [reduced])
 
-  const node = NODES[stage]
+  const node = NODES[stage] ?? NODES[0]
   const detail = DETAILS[node.id]
   const progressLabel = `${String(stage + 1).padStart(2, '0')} / ${String(NODES.length).padStart(2, '0')}`
 
   const onScrub = (event) => {
     stop()
-    progressRef.current = Number(event.target.value)
+    progressRef.current = clampProgress(Number(event.target.value) || 0)
     syncStage()
     paintSlider()
   }
